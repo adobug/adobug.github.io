@@ -18,6 +18,10 @@ Add `draft: true` to a post's entry in `posts.js` to keep it off the home page. 
 
 Put `[^1]` right after a word, and `[^1]: The note text` on its own line anywhere in the post (the end is easiest). Notes can contain links and formatting but must fit on one line. They pop up on hover (tap on phones) and are listed at the end of the post, numbered in reading order. Labels can be words too, like `[^poem]`.
 
+## Spotify
+
+Paste a Spotify link (Share → Copy link) on a line of its own, with a blank line above and below, and it becomes a player. Works for tracks, albums, playlists, artists, podcast shows and episodes. A link inside a sentence stays a normal link.
+
 ## Images
 
 Use standard Markdown: `![Alt text](image-url)`. For Google Photos or iCloud, use a direct link to the image file (right-click the image and copy the image address), or commit the image to the repo and link it with a relative path.

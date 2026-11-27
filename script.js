@@ -208,7 +208,7 @@
         });
 
         const seen = new Set();
-        let html = marked.parse(withPlaceholders).replace(/%%fn(\d+)%%/g, (_, n) => {
+        let html = embedSpotify(marked.parse(withPlaceholders)).replace(/%%fn(\d+)%%/g, (_, n) => {
             const note = marked.parseInline(notes.get(order[n - 1]));
             const id = seen.has(n) ? '' : ` id="fnref-${n}"`;
             seen.add(n);
@@ -223,6 +223,17 @@
                 </li>`).join('')}</ol></section>`;
         }
         return html;
+    }
+
+    // A Spotify link on a line of its own becomes an embedded player.
+    function embedSpotify(html) {
+        const link = /<p>\s*<a href="https:\/\/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(track|album|playlist|episode|show|artist)\/([A-Za-z0-9]+)[^"]*"[^>]*>[^<]*<\/a>\s*<\/p>/g;
+        return html.replace(link, (_, type, id) => {
+            const height = type === 'track' || type === 'episode' ? 152 : 352;
+            return `<div class="spotify-embed"><iframe src="https://open.spotify.com/embed/${type}/${id}" ` +
+                `height="${height}" loading="lazy" title="Spotify ${type}" ` +
+                `allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>`;
+        });
     }
 
     // Footnote links can't use real #anchors, since the hash is the route.
