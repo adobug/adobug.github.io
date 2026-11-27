@@ -25,4 +25,12 @@ const POSTS = [
         excerpt: 'A follow-up to my last post.',
         tags: ['social'],
     },
+    {
+        slug: 'on-warmth',
+        title: 'On: warmth',
+        date: '2026-11-27',  // set to the publish date
+        file: 'posts/on-warmth.md',
+        excerpt: 'Being warm costs nothing.',
+        tags: ['social', 'on:'],
+    },
 ];
